@@ -1,0 +1,30 @@
+from enum import IntEnum
+from typing import Literal, TypeAliasType, Union
+
+
+class FrameType(IntEnum):
+    CONTINUATION_FRAME = 0x0
+    TEXT_FRAME = 0x1
+    BINARY_FRAME = 0x2
+    CLOSE_FRAME = 0x8
+    PING_FRAME = 0x9
+    PONG_FRAME = 0xa
+
+type DataFrameType = Union[Literal[FrameType.TEXT_FRAME], Literal[FrameType.BINARY_FRAME]]
+
+class StatusCode(IntEnum):
+    NORMAL_CLOSURE = 1000
+    GOING_AWAY = 1001
+    PROTOCOL_ERROR = 1002
+    UNSUPPORTED_DATA = 1003
+    NO_STATUS_RCVD = 1005
+    ABNORMAL_CLOSURE = 1006
+    INVALID_FRAME_PAYLOAD_DATA = 1007
+    POLICY_VIOLATION = 1008
+    MESSAGE_TOO_BIG = 1009
+    MANDATORY_EXIT = 1010
+    INTERNAL_ERROR= 1011
+    SERVICE_RESTART = 1012
+    TRY_AGAIN_LATER = 1013
+    PROXY_ERROR = 1014
+    TLS_HANDSHAKE = 1015

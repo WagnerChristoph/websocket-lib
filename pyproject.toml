@@ -1,0 +1,22 @@
+[project]
+name = "websocket-lib"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Christoph Wagner"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "h11 (>=0.16.0,<0.17.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "websockets (>=15.0.1,<16.0.0)"
+]
